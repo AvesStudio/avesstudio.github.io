@@ -1,0 +1,51 @@
+* { box-sizing:border-box }
+body {
+  margin:auto; width:min(92%,1100px); min-height:100vh;
+  display:flex; flex-direction:column;
+  background:radial-gradient(ellipse at top right,#16463f,transparent 65%),#081c20;
+  color:#f6fff8; font:17px/1.65 system-ui,sans-serif;
+  overflow-wrap:anywhere;
+}
+header,footer,nav,section { display:flex; align-items:center; gap:1rem 2rem; flex-wrap:wrap }
+header,footer { justify-content:space-between; padding:26px 0 }
+header { border-bottom:1px solid #ffffff26 }
+footer { border-top:1px solid #ffffff26; font-size:14px; color:#bbd1cc }
+nav { font-size:15px; gap:10px 22px }
+a,small,nav a[aria-current],a:hover { color:#98f5bd }
+nav a,.logo,.button { text-decoration:none; color:inherit }
+.logo { font-size:23px; font-weight:800 }
+main { margin:auto 0; padding:clamp(36px,7vw,100px) 0 }
+section { justify-content:space-between }
+section div:first-child { flex:1 1 420px; max-width:620px }
+h1,h2 { line-height:1.1; letter-spacing:-.04em; margin:.3em 0 .6em }
+h1 { font-size:clamp(36px,7vw,88px) }
+h2,article h1 { font-size:clamp(26px,4vw,48px) }
+p,li { color:#c6ddd8 }
+small { text-transform:uppercase; letter-spacing:.13em; font-weight:bold }
+.button,button {
+  display:inline-block; padding:14px 23px; border:0; border-radius:32px;
+  background:#98f5bd; color:#082b24; font-weight:bold; cursor:pointer;
+}
+.button,.more { display:inline-block; margin:16px 16px 0 0 }
+.button:hover { background:white; color:#082b24 }
+article,.langs { max-width:800px; margin:auto }
+.langs { margin-bottom:30px }
+button[aria-pressed=false] { background:#294945; color:white }
+article h2 { font-size:24px; margin-top:2em }
+.art {
+  position:relative; width:min(100%,410px); aspect-ratio:1; margin:auto;
+  background:radial-gradient(circle,#4cf4bd44,transparent 70%);
+}
+.art:after { content:"✦"; position:absolute; top:5%; right:15%; font-size:44px; color:#fff9b7 }
+i {
+  position:absolute; width:45%; aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(ellipse at 29% 21%,white 2%,transparent 10%),
+    radial-gradient(circle at 37% 33%,#dcfffb,#26eeae 29%,#006d68 62%,#83ffef 79%);
+  box-shadow:inset 0 0 8px white,0 12px 30px #001c2966;
+}
+i:first-child { top:3%; left:23% }
+i:nth-child(2) { top:42%; left:4%; filter:hue-rotate(110deg) }
+i:nth-child(3) { top:36%; left:47%; filter:hue-rotate(-110deg) }
+i:nth-child(4) { top:75%; left:45%; width:22% }
+i:last-child { top:16%; width:13%; filter:hue-rotate(60deg) }
+@media(max-width:850px) { .art { width:min(76%,300px) } }
