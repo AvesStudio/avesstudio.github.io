@@ -1,7 +1,8 @@
 const games = [
   {
     id: 'forest-magic',
-    image: 'assets/forest.svg',
+    image: 'assets/img/Icon_buble.png',
+    imageType: 'icon',
     title: { ru: 'Лопай шарики: Магия леса', en: 'Bubble Shooter: Forest Magic' },
     description: {
       ru: 'Соединяйте по три шарика одного цвета. Используйте отскоки от стен, чтобы запустить цепную реакцию.',
@@ -47,7 +48,15 @@ function renderGames(lang) {
       img.alt = '';
       img.onerror = () => img.remove();
       img.src = game.image;
-      find('.cover').append(img);
+      const cover = find('.cover');
+      if (game.imageType === 'icon') {
+        cover.classList.add('icon-cover');
+        img.onload = () => {
+          cover.style.backgroundImage = 'url("' + img.src + '")';
+          cover.replaceChildren(img);
+        };
+      }
+      cover.append(img);
     }
     for (const tag of game.tags) {
       const badge = document.createElement('span');
