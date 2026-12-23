@@ -59,7 +59,7 @@ function renderGames(lang) {
       if (!url?.trim()) continue;
       const link = document.createElement('a');
       link.href = url;
-      link.textContent = (names[store] || store) + ' ↗';
+      link.textContent = names[store] || store;
       actions.append(link);
     }
     if (!actions.childElementCount) {
